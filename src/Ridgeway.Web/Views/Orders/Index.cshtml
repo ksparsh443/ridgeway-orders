@@ -1,0 +1,32 @@
+@model List<Ridgeway.Web.Controllers.OrderRow>
+@{
+    ViewBag.Title = "Orders";
+}
+<h2>Orders for @Session["CustomerName"]</h2>
+
+<form method="get" action="/Orders">
+    <input type="text" name="search" value="@ViewBag.Search" placeholder="Reference or destination" />
+    <button type="submit">Search</button>
+</form>
+<p>Results for: @Html.Raw(ViewBag.Search)</p>
+
+<table class="table">
+    <tr><th>Reference</th><th>Destination</th><th>Price</th><th>Status</th></tr>
+    @foreach (var order in Model)
+    {
+        <tr>
+            <td><a href="/Orders/Details/@order.Id">@order.Reference</a></td>
+            <td>@Html.Raw(order.Destination)</td>
+            <td>@order.Price</td>
+            <td>@order.Status</td>
+        </tr>
+    }
+</table>
+
+<h3>New order</h3>
+<form method="post" action="/Orders/Create">
+    <input type="text" name="destination" placeholder="Destination" />
+    <input type="text" name="weightKg" placeholder="Weight (kg)" />
+    <textarea name="notes"></textarea>
+    <button type="submit">Place order</button>
+</form>
