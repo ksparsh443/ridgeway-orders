@@ -20,7 +20,7 @@ namespace Ridgeway.Data
     public class OrderRepository
     {
         internal const string ConnectionString =
-            "Server=RW-SQL-01;Database=RidgewayOrders;User Id=orders_svc;Password=Rw-Orders-Sql-2015!;Encrypt=False";
+            "Server=RW-SQL-01;Database=RidgewayOrders;User Id=orders_svc;Password=CHANGED-SEE-OPS;Encrypt=False";
 
         private const string Columns =
             "o.id, o.reference, c.name, c.email, c.phone, c.vat_number, o.destination, o.price, o.status";
