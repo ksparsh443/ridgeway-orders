@@ -16,8 +16,8 @@ namespace Ridgeway.Data
     {
         public Customer FindByLogin(string email, string passwordHash)
         {
-            return One("SELECT id, name, email, phone, vat_number, is_staff FROM customers WHERE email = '" + email +
-                       "' AND password_md5 = '" + passwordHash + "'");
+            return One("SELECT id, name, email, phone, vat_number, is_staff FROM customers WHERE email = @email AND password_md5 = @hash",
+                       new SqlParameter("@email", email ?? ""), new SqlParameter("@hash", passwordHash));
         }
 
         public Customer Find(string id)
@@ -25,12 +25,14 @@ namespace Ridgeway.Data
             return One("SELECT id, name, email, phone, vat_number, is_staff FROM customers WHERE id = " + id);
         }
 
-        private static Customer One(string sql)
+        private static Customer One(string sql, params SqlParameter[] parameters)
         {
             using (var conn = new SqlConnection(OrderRepository.ConnectionString))
             {
                 conn.Open();
-                using (var r = new SqlCommand(sql, conn).ExecuteReader())
+                var cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddRange(parameters);
+                using (var r = cmd.ExecuteReader())
                 {
                     if (!r.Read())
                     {
