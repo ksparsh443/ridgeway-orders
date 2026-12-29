@@ -66,7 +66,10 @@ namespace Ridgeway.Data
             using (var conn = new SqlConnection(ConnectionString))
             {
                 conn.Open();
-                new SqlCommand("UPDATE orders SET status = '" + status + "' WHERE id = " + id, conn).ExecuteNonQuery();
+                var cmd = new SqlCommand("UPDATE orders SET status = @status, confirmed_at = CASE WHEN @status = 'Confirmed' THEN GETDATE() ELSE confirmed_at END WHERE id = @id", conn);
+                cmd.Parameters.AddWithValue("@status", status);
+                cmd.Parameters.AddWithValue("@id", id);
+                cmd.ExecuteNonQuery();
             }
         }
 
