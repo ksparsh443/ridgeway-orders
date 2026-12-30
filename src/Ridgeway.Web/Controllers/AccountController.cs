@@ -32,7 +32,7 @@ namespace Ridgeway.Web.Controllers
                 Session["IsStaff"] = (bool)customer.IsStaff;
                 FormsAuthentication.SetAuthCookie(email, true);
             }
-            return Redirect(returnUrl ?? "/Orders");
+            return Redirect(Url.IsLocalUrl(returnUrl) ? returnUrl : "/Orders");
         }
 
         public ActionResult Logout()

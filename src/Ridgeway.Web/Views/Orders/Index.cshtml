@@ -8,7 +8,7 @@
     <input type="text" name="search" value="@ViewBag.Search" placeholder="Reference or destination" />
     <button type="submit">Search</button>
 </form>
-<p>Results for: @Html.Raw(ViewBag.Search)</p>
+<p>Results for: @ViewBag.Search</p>
 
 <table class="table">
     <tr><th>Reference</th><th>Destination</th><th>Price</th><th>Status</th></tr>
@@ -16,7 +16,7 @@
     {
         <tr>
             <td><a href="/Orders/Details/@order.Id">@order.Reference</a></td>
-            <td>@Html.Raw(order.Destination)</td>
+            <td>@order.Destination</td>
             <td>@order.Price</td>
             <td>@order.Status</td>
         </tr>

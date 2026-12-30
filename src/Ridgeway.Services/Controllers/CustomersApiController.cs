@@ -14,7 +14,6 @@ namespace Ridgeway.Services.Controllers
         [HttpGet, Route("login")]
         public Customer Login(string email, string password)
         {
-            Log.Debug("Login attempt " + email + " / " + password);
             return customers.FindByLogin(email, PasswordHasher.Hash(password));
         }
 
