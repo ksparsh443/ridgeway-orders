@@ -8,7 +8,7 @@ namespace Ridgeway.Services.Security
     {
         public static string Hash(string password)
         {
-            using (var md5 = MD5.Create())
+            using (var md5 = SHA256.Create())
             {
                 return BitConverter.ToString(md5.ComputeHash(Encoding.UTF8.GetBytes(password))).Replace("-", "");
             }
